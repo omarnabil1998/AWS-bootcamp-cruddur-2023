@@ -12,6 +12,8 @@ services:
       AWS_DEFAULT_REGION: "${AWS_DEFAULT_REGION}"
       AWS_ACCESS_KEY_ID: "${AWS_ACCESS_KEY_ID}"
       AWS_SECRET_ACCESS_KEY: "${AWS_SECRET_ACCESS_KEY}"
+      AWS_COGNITO_USER_POOL_ID: "us-east-1_0S2q3FyvA"
+      AWS_COGNITO_USER_POOL_CLIENT_ID: "7tgp0ioa2t0bv9ldva07nnmbum"  
     build: ./backend-flask
     ports:
       - "4567:4567"
@@ -20,11 +22,16 @@ services:
   frontend-react-js:
     environment:
       REACT_APP_BACKEND_URL: "http://localhost:4567"
+      REACT_APP_AWS_PROJECT_REGION: "${AWS_DEFAULT_REGION}"
+      REACT_APP_AWS_COGNITO_REGION: "${AWS_DEFAULT_REGION}"
+      REACT_APP_AWS_USER_POOLS_ID: "us-east-1_0S2q3FyvA"
+      REACT_APP_CLIENT_ID: "7tgp0ioa2t0bv9ldva07nnmbum"
     build: ./frontend-react-js
     ports:
       - "3000:3000"
-    #volumes:
-    #  - ./frontend-react-js:/frontend-react-js
+    volumes:
+      - ./frontend-react-js:/frontend-react-js
+      - /frontend-react-js/node_modules
   xray-daemon:
     image: "amazon/aws-xray-daemon"
     environment:
